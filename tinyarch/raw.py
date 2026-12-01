@@ -1,9 +1,9 @@
 """Bước 1 · Mạng nơ-ron "thô": chỉ có tensor, phép nhân ma trận và autograd.
 
-Không nn.Linear, không optimizer, không F.cross_entropy. Bạn viết ba hàm:
-  TODO-1a forward()        x -> logits
-  TODO-1b cross_entropy()  logits, nhãn -> một số loss
-  TODO-1c sgd_step()       cập nhật trọng số bằng tay
+Không dùng nn.Linear, optimizer hay F.cross_entropy. Gồm ba hàm tự cài đặt:
+  forward()        x -> logits
+  cross_entropy()  logits, nhãn -> một số loss
+  sgd_step()       cập nhật trọng số bằng tay
 """
 import math
 import torch
@@ -29,7 +29,7 @@ class RawMLP(nn.Module):
 
 def cross_entropy(logits, y):
     """Trung bình của -log p(nhãn đúng), với p = softmax(logits).
-    Gợi ý: log softmax = logits - logsumexp(logits) (ổn định số hơn là exp rồi chia)."""
+    Tính log softmax = logits - logsumexp(logits) để ổn định số (không exp rồi chia)."""
     log_p = logits - torch.logsumexp(logits, dim=1, keepdim=True)    # (B, 10), ổn định số
     return -log_p[torch.arange(len(y)), y].mean()                    # -log p(nhãn đúng), trung bình batch
 

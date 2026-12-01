@@ -1,4 +1,4 @@
-"""Self-attention written out by hand (no nn.MultiheadAttention), so students see Q, K, V."""
+"""Self-attention written out by hand (no nn.MultiheadAttention), to make Q, K, V explicit."""
 import math
 import torch
 import torch.nn as nn

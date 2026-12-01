@@ -1,6 +1,6 @@
 """Bước 2 · Tự viết convolution, rồi ráp một CNN nhỏ.
 
-TODO-2: conv2d() bằng unfold + nhân ma trận. Đây chính là "weight sharing": CÙNG một kernel
+conv2d() cài bằng unfold + nhân ma trận. Đây chính là "weight sharing": CÙNG một kernel
 nhân với MỌI ô 3x3 của ảnh.
 """
 import math
@@ -13,7 +13,7 @@ def conv2d(x, w, b, padding=1):
     """x: (B, C_in, H, W); w: (C_out, C_in, k, k); b: (C_out,). Stride 1.
     Trả về (B, C_out, H_out, W_out), giống hệt F.conv2d(x, w, b, padding=padding).
 
-    Các bước:
+    Cách làm:
       1. cols = F.unfold(x, k, padding=padding)   -> (B, C_in*k*k, L): mỗi cột là một ô k x k
       2. out  = w.reshape(C_out, -1) @ cols + b[:, None]   -> (B, C_out, L)  (b thành (C_out, 1) để cộng theo cột)
       3. reshape về (B, C_out, H_out, W_out), với H_out = H + 2*padding - k + 1
@@ -27,7 +27,7 @@ def conv2d(x, w, b, padding=1):
 
 
 class MyConv2d(nn.Module):
-    """Lớp conv dùng conv2d() của bạn."""
+    """Lớp conv dùng conv2d() tự cài ở trên."""
     def __init__(self, c_in, c_out, k=3, padding=1):
         super().__init__()
         self.w = nn.Parameter(torch.randn(c_out, c_in, k, k) * math.sqrt(2 / (c_in * k * k)))
@@ -39,7 +39,7 @@ class MyConv2d(nn.Module):
 
 
 class CNN(nn.Module):
-    """CNN của bạn, có vài núm vặn để cải tiến ở Bước 3 (đổi MỘT núm mỗi lần).
+    """CNN nhỏ, có vài núm vặn để thử cải tiến ở Bước 3 (đổi MỘT núm mỗi lần).
 
     width   số kênh conv đầu (conv sau = 2 x width)
     head    "flatten": giữ VỊ TRÍ của đặc trưng · "gap": lấy trung bình toàn ảnh (quên vị trí)

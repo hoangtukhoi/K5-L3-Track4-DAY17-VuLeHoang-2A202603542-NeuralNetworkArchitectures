@@ -54,8 +54,8 @@ def random_shift(x, max_px=2):
     """Bước 3 · augmentation: dịch MỖI ảnh một khoảng ngẫu nhiên (dx, dy) trong [-max_px, max_px],
     phần lộ ra tô bằng màu nền. Chỉ dùng lúc train; val và test giữ nguyên.
 
-    Gợi ý: F.pad ảnh thêm max_px mỗi phía (value = màu nền), rồi cắt lại một ô 28x28 ở vị trí ngẫu nhiên
-    cho từng ảnh. Kết quả cùng shape với x."""
+    Cách làm: F.pad ảnh thêm max_px mỗi phía (value = màu nền), rồi cắt lại một ô 28x28 ở vị trí ngẫu nhiên
+    riêng cho từng ảnh (gather theo chỉ số, không lặp Python). Kết quả cùng shape với x."""
     if max_px <= 0:
         return x
     n, c, h, w = x.shape
